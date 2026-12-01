@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #121110;
-  --color-coal: #1c1a18;
-  --color-ash: #2a2623;
-  --color-ember: #ff5a1f;
-  --color-gold: #e8b04a;
-  --color-cream: #f6ecd9;
+  --color-wine-950: #1a0409;
+  --color-wine-900: #2a0710;
+  --color-wine-800: #3d0b18;
+  --color-wine-700: #5b1124;
+  --color-wine-600: #7a1a32;
+  --color-gold: #d9a441;
+  --color-gold-light: #f0cd7e;
+  --color-cream: #f8efdc;
 }
 
 @theme inline {
@@ -14,27 +16,28 @@
 }
 
 html {
-  scroll-behavior: auto; /* let ScrollTrigger control scrolling */
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-charcoal);
+  background: var(--color-wine-950);
   color: var(--color-cream);
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-ember);
-  color: var(--color-charcoal);
+  background: var(--color-gold);
+  color: var(--color-wine-950);
 }
 
 @keyframes pulse-ring {
   0%   { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
-  70%  { box-shadow: 0 0 0 22px rgb(37 211 102 / 0); }
+  70%  { box-shadow: 0 0 0 20px rgb(37 211 102 / 0); }
   100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); }
 }
 .pulse-ring { animation: pulse-ring 2.2s infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse-ring { animation: none; }
+  html { scroll-behavior: auto; }
 }

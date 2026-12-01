@@ -1,27 +1,30 @@
 import Photo from "./Photo";
-import { whatsappLink, type MenuItem } from "@/lib/data";
+import { FaWhatsapp } from "react-icons/fa";
+import { orderLink, type MenuItem } from "@/lib/data";
 
-export default function MenuCard({ name, desc, icon, src, alt }: MenuItem) {
+export default function MenuCard({ name, photo, index = 0 }: MenuItem & { index?: number }) {
   return (
-    <div className="menu-card group overflow-hidden rounded-3xl border border-gold/15 bg-coal transition-colors duration-300 hover:border-ember/60">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={(index % 3) * 100}
+      className="group overflow-hidden rounded-3xl border border-gold/15 bg-wine-900 transition-colors duration-300 hover:border-gold/60"
+    >
       <Photo
-        src={src}
-        alt={alt ?? name}
-        icon={icon}
+        src={photo}
+        alt={name}
         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-        className="aspect-[4/3] rounded-none"
+        className="aspect-[4/3]"
         imgClassName="transition-transform duration-700 group-hover:scale-110"
       />
-      <div className="p-6">
-        <h3 className="text-2xl font-bold text-cream">{name}</h3>
-        <p className="mt-1 min-h-12 text-sm leading-6 text-cream/65">{desc}</p>
+      <div className="flex items-center justify-between gap-3 p-5">
+        <h4 className="text-lg font-bold text-cream md:text-xl">{name}</h4>
         <a
-          href={whatsappLink(`أهلاً مشويات أبو مروان، عايز أسأل عن سعر ${name}`)}
+          href={orderLink(name)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-sm font-semibold text-gold transition hover:border-ember hover:bg-ember/10 hover:text-ember"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-wine-950 transition hover:scale-105"
         >
-          اسأل عن السعر ←
+          <FaWhatsapp className="h-4 w-4" /> اطلب دلوقتي
         </a>
       </div>
     </div>

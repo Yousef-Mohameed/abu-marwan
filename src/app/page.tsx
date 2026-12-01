@@ -1,19 +1,25 @@
 import Hero from "@/components/Hero";
-import DishStory from "@/components/DishStory";
+import BestSellers from "@/components/BestSellers";
 import Menu from "@/components/Menu";
-import Gallery from "@/components/Gallery";
-import OrderCTA from "@/components/OrderCTA";
+import Hours from "@/components/Hours";
+import About from "@/components/About";
+import Payment from "@/components/Payment";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import AOSInit from "@/components/AOSInit";
 
 export default function Home() {
   return (
     <main>
+      <AOSInit />
       <Hero />
-      <DishStory />
+      <BestSellers />
       <Menu />
-      <Gallery />
-      <OrderCTA />
+      <Hours />
+      <About />
+      <Payment />
       <Footer />
+      <FloatingWhatsApp />
     </main>
   );
 }

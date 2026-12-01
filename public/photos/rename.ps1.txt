@@ -1,0 +1,5 @@
+$names = @('mix-plate','mixed-boxes','chicken-trays','kofta-boxes','chicken-boxes','chicken-boxes2','chicken-tomato','chicken-whole','kebda','chicken-grill','hawawshi-grill','hawawshi-boxes','hawawshi-meals','kofta-spread','chicken-platters','grill-boxes','kofta-orders','kofta-platter','kofta-ready','meat-platter','shish-tawook')
+$files = Get-ChildItem -LiteralPath . -Filter 'WhatsApp Image*.jpeg' | Sort-Object Name
+if ($files.Count -ne $names.Count) { Write-Host "Count mismatch: $($files.Count) files vs $($names.Count) names"; exit 1 }
+for ($i=0; $i -lt $names.Count; $i++) { Rename-Item -LiteralPath $files[$i].FullName -NewName ($names[$i] + '.jpeg') }
+Write-Host "Renamed $($names.Count) files"
