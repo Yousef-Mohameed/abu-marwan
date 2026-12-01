@@ -20,7 +20,7 @@ export default function Menu() {
 
     gsap.set(".menu-card", { y: 70, opacity: 0 });
 
-    // Batch: cards entering together get staggered nicely on every screen size
+    // Batch: cards entering together get staggered on every screen size
     ScrollTrigger.batch(".menu-card", {
       start: "top 88%",
       once: true,
@@ -44,8 +44,8 @@ export default function Menu() {
     >
       <div className="menu-heading">
         <SectionHeading eyebrow="المنيو" title="اختار على مزاجك" />
-        <p className="mt-4 text-center text-xs text-cream/50">
-          الأسعار والأصناف تجريبية لغرض العرض فقط
+        <p className="mt-4 text-center text-sm text-cream/60">
+          للأسعار والتفاصيل كلمنا على واتساب أو اتصل بينا
         </p>
       </div>
 

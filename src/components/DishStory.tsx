@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useScrollAnimation } from "@/lib/gsap";
-import PlaceholderImage from "./PlaceholderImage";
+import Photo from "./Photo";
 import { DISHES } from "@/lib/data";
 
 export default function DishStory() {
@@ -67,16 +67,18 @@ export default function DishStory() {
           key={dish.id}
           className="dish-slide absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 pt-10 md:flex-row md:gap-16 md:px-16"
         >
-          <PlaceholderImage
-            alt={`${dish.title} (صورة تجريبية)`}
-            emoji={dish.emoji}
-            className="aspect-square w-[62vw] max-w-[420px] shrink-0 shadow-[0_25px_90px_-20px_rgba(255,90,31,0.5)] md:w-[38vw]"
+          <Photo
+            src={dish.src}
+            alt={dish.alt}
+            sizes="(max-width: 768px) 62vw, 38vw"
+            priority={i === 0}
+            className="aspect-[4/5] w-[56vw] max-w-[420px] shrink-0 shadow-[0_25px_90px_-20px_rgba(255,90,31,0.5)] md:aspect-square md:w-[38vw]"
           />
           <div className="max-w-md text-center md:text-start">
             <span className="text-6xl font-black text-ember/30 md:text-8xl">
               0{i + 1}
             </span>
-            <h3 className="-mt-3 text-5xl font-black text-cream md:text-7xl">
+            <h3 className="-mt-3 text-4xl font-black text-cream md:text-6xl">
               {dish.title}
             </h3>
             <p className="mt-2 text-xl font-semibold text-gold">{dish.subtitle}</p>

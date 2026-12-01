@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap, useScrollAnimation } from "@/lib/gsap";
-import { RESTAURANT } from "@/lib/data";
+import { RESTAURANT, whatsappLink } from "@/lib/data";
 
 export default function OrderCTA() {
   const root = useRef<HTMLElement>(null);
@@ -19,27 +20,33 @@ export default function OrderCTA() {
     });
   });
 
-  const href = `https://wa.me/${RESTAURANT.whatsapp}?text=${encodeURIComponent(
-    RESTAURANT.whatsappMessage
-  )}`;
-
   return (
     <section
+      id="order"
       ref={root}
-      className="relative overflow-hidden bg-gradient-to-b from-charcoal to-coal px-6 py-24 text-center md:py-32"
+      className="relative overflow-hidden bg-charcoal px-6 py-24 text-center md:py-32"
     >
+      {/* subtle background photo (stock) */}
+      <Image
+        src="/bg/grill-bg.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-15"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-coal via-charcoal/80 to-coal" />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[50vmin] w-[50vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/20 blur-[100px]" />
 
       <div className="relative">
         <h2 className="cta-in text-4xl font-black md:text-6xl">
           جعت؟ <span className="text-gold">اطلب دلوقتي</span>
         </h2>
-        <p className="cta-in mx-auto mt-4 max-w-md text-cream/75">
-          ابعتلنا طلبك على واتساب ويوصلك سخن على النار.
+        <p className="cta-in mx-auto mt-4 max-w-md text-cream/80">
+          ابعتلنا طلبك على واتساب أو اتصل بينا، ويوصلك سخن على النار.
         </p>
 
         <a
-          href={href}
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="cta-in pulse-ring mt-8 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-10 py-4 text-xl font-bold text-charcoal transition hover:scale-105"
@@ -50,9 +57,18 @@ export default function OrderCTA() {
           اطلب عبر واتساب
         </a>
 
-        <p className="cta-in mt-4 text-xs text-cream/45">
-          (الرقم تجريبي، غيّره من <code dir="ltr">lib/data.ts</code>)
-        </p>
+        <div className="cta-in mt-6 flex flex-wrap items-center justify-center gap-3">
+          {RESTAURANT.phones.map((p) => (
+            <a
+              key={p.tel}
+              href={`tel:${p.tel}`}
+              dir="ltr"
+              className="rounded-full border border-gold/40 bg-charcoal/50 px-6 py-2.5 text-lg font-bold text-gold backdrop-blur transition hover:border-ember hover:text-ember"
+            >
+              📞 {p.display}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

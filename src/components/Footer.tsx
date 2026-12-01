@@ -2,8 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useScrollAnimation } from "@/lib/gsap";
-import { RESTAURANT } from "@/lib/data";
-import DemoBadge from "./DemoBadge";
+import { RESTAURANT, MAP_URL, whatsappLink } from "@/lib/data";
 
 const YEAR = 2026;
 
@@ -26,20 +25,14 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div className="foot-col">
           <h3 className="text-2xl font-black text-gold">{RESTAURANT.name}</h3>
-          <p className="mt-3 text-sm leading-7 text-cream/65">{RESTAURANT.tagline}</p>
-          <div className="mt-4">
-            <DemoBadge>موقع تجريبي</DemoBadge>
-          </div>
+          <p className="mt-3 text-sm leading-7 text-cream/70">{RESTAURANT.tagline}</p>
         </div>
 
         <div className="foot-col">
           <h4 className="mb-3 text-lg font-bold text-ember">📍 العنوان</h4>
-          <p className="text-sm leading-7 text-cream/75">{RESTAURANT.address}</p>
-          <p className="mt-2 text-sm text-cream/75" dir="ltr" style={{ textAlign: "right" }}>
-            {RESTAURANT.phone}
-          </p>
+          <p className="text-sm leading-7 text-cream/80">{RESTAURANT.address}</p>
           <a
-            href={RESTAURANT.mapUrl}
+            href={MAP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-block text-sm font-semibold text-gold underline-offset-4 hover:underline"
@@ -49,21 +42,33 @@ export default function Footer() {
         </div>
 
         <div className="foot-col">
-          <h4 className="mb-3 text-lg font-bold text-ember">🕐 مواعيد العمل</h4>
-          <ul className="space-y-2 text-sm text-cream/75">
-            {RESTAURANT.hours.map((h) => (
-              <li key={h.day} className="flex justify-between gap-4 border-b border-cream/10 pb-2">
-                <span>{h.day}</span>
-                <span className="text-cream">{h.time}</span>
+          <h4 className="mb-3 text-lg font-bold text-ember">📞 تواصل معنا</h4>
+          <ul className="space-y-2 text-sm">
+            {RESTAURANT.phones.map((p) => (
+              <li key={p.tel}>
+                <a
+                  href={`tel:${p.tel}`}
+                  dir="ltr"
+                  className="inline-block text-lg font-semibold text-cream transition hover:text-gold"
+                >
+                  {p.display}
+                </a>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-cream/40">(المواعيد تجريبية)</p>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm font-semibold text-gold underline-offset-4 hover:underline"
+          >
+            كلمنا على واتساب ←
+          </a>
         </div>
       </div>
 
-      <p className="mt-12 text-center text-xs text-cream/35">
-        © {YEAR} {RESTAURANT.name} · عرض تجريبي، الصور والأسعار والبيانات غير حقيقية
+      <p className="mt-12 text-center text-xs text-cream/40">
+        © {YEAR} {RESTAURANT.name}. جميع الحقوق محفوظة.
       </p>
     </footer>
   );
